@@ -1,646 +1,267 @@
 <!DOCTYPE html>
-<html style="scroll-behavior: smooth">
+<html lang="en" style="scroll-behavior: smooth">
   <head>
-    <title>Juzo</title>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <link
-      rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://use.fontawesome.com/releases/v5.8.1/css/all.css"
-    />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wyatt Path — Discord Bots</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              juzo: { DEFAULT: "#7c9fd4", dark: "#5b82bb" },
+              puyo: { DEFAULT: "#e8957a", dark: "#d4705a" },
+              kuro: { DEFAULT: "#f0c060", dark: "#d4a040" },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .commands-panel { display: none; }
+      .commands-panel.open { display: table; }
+    </style>
   </head>
-  <body
-    data-spy="scroll"
-    data-target=".navbar"
-    data-offset="300"
-    class="bg-dark"
-  >
-    <header>
-      <nav class="navbar navbar-expand-md bg-dark navbar-dark">
-        <a class="navbar-brand" href="#">
-          <i class="fas fa-user-circle"></i> <strong>Wyatt Path</strong></a
-        >
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-toggle="collapse"
-          data-target="#collapsibleNavbar"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="collapsibleNavbar">
-          <ul class="navbar-nav mr-auto">
-            <li class="nav-item dropdown">
-              <a
-                class="btn nav-link dropdown-toggle"
-                href="#"
-                id="navbarDropdown"
-                role="button"
-                data-toggle="dropdown"
-                aria-haspopup="true"
-                aria-expanded="false"
-              >
-                <i class="fas fa-exclamation-circle"></i> Features
-              </a>
-              <div
-                class="dropdown-menu bg-dark text-center"
-                aria-labelledby="navbarDropdown"
-              >
-                <a class="btn btn-secondary bg-dark text-white dropdown-item" href="#juzofeaturette">Juzo</a>
-                <a class="btn btn-secondary bg-dark text-white dropdown-item" href="#puyofeaturette">Puyo</a>
-                <a class="btn btn-secondary bg-dark text-white dropdown-item" href="#kurofeaturette">Kuro</a>
-              </div>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link btn" href="#about">
-                <i class="fas fa-address-card"></i> About
-              </a>
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link btn btn-primary text-white"
-                href="https://discord.gg/gVbN5TB"
-                target="_blank"
-                ><i class="fas fa-question-circle"></i> Support
-              </a>
-            </li>
-          </ul>
-        </div>
+  <body class="bg-zinc-950 text-zinc-300 antialiased">
+
+    <!-- Nav -->
+    <header class="fixed inset-x-0 top-0 z-50 bg-zinc-950/90 backdrop-blur border-b border-zinc-800">
+      <nav class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+        <a href="#" class="font-semibold text-zinc-100 tracking-tight text-sm">Wyatt Path · Bots</a>
+        <ul class="flex items-center gap-5 text-sm text-zinc-400">
+          <li><a href="#bots" class="hover:text-zinc-100 transition-colors">Bots</a></li>
+          <li><a href="#about" class="hover:text-zinc-100 transition-colors">About</a></li>
+          <li>
+            <a href="https://discord.gg/gVbN5TB" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+              </svg>
+              Support
+            </a>
+          </li>
+        </ul>
       </nav>
     </header>
 
-    <main role="main">
-      <div id="myCarousel" class="carousel slide" data-ride="carousel">
-        <ol class="carousel-indicators">
-          <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
-          <li data-target="#myCarousel" data-slide-to="1" class=""></li>
-          <li data-target="#myCarousel" data-slide-to="2" class=""></li>
-        </ol>
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img
-              class="d-block"
-              src="https://images4.alphacoders.com/909/thumb-1920-909912.png"
-              width="100%"
-              height="400"
-              alt="First slide"
-            />
-            <div class="container">
-              <div class="carousel-caption text-left">
-                <h1>Pep up your server!</h1>
-                <p class="d-none d-sm-block">
-                  Maximize the productivity and entertainment on your server
-                  with a Discord Bot now!
-                </p>
-                <p>
-                  <a
-                    class="btn btn-lg btn-primary"
-                    href="#featurette"
-                    role="button"
-                    >Get started</a
-                  >
-                </p>
-              </div>
-            </div>
+    <main>
+
+      <!-- Hero -->
+      <section class="pt-32 pb-24 px-6 max-w-5xl mx-auto text-center">
+        <p class="text-xs text-zinc-500 tracking-widest uppercase mb-4">Discord Bots</p>
+        <h1 class="text-4xl sm:text-6xl font-bold text-zinc-100 leading-tight mb-6">
+          One developer.<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-juzo via-puyo to-kuro">
+            Three bots.
+          </span>
+        </h1>
+        <p class="text-lg text-zinc-400 max-w-xl mx-auto mb-10 leading-relaxed">
+          Entertainment, moderation, and statistics — purpose-built for your Discord server instead of relying on a dozen different bots.
+        </p>
+        <div class="flex justify-center gap-8">
+          <div class="flex flex-col items-center gap-2">
+            <img src="./img/juzo.png" alt="Juzo" class="w-16 h-16 rounded-full ring-2 ring-juzo/40" />
+            <span class="text-xs text-zinc-500">Juzo</span>
           </div>
-          <div class="carousel-item">
-            <img
-              class="d-block w-100"
-              src="https://cdn-images-1.medium.com/max/2600/1*pBZ1aL7UcriEesvddpPOFg.png"
-              width="100%"
-              height="400"
-              alt="Second slide"
-            />
-            <div class="container">
-              <div class="carousel-caption">
-                <h1>Find the perfect Discord bot for you!</h1>
-                <p class="d-none d-sm-block">
-                  Juzo for entertainment, Puyo for moderation, Kuro for
-                  statistics! Add one or all of them according to your needs!
-                  Read more about their features!
-                </p>
-                <p>
-                  <a
-                    class="btn btn-lg btn-primary"
-                    href="#juzofeaturette"
-                    role="button"
-                    >Learn more</a
-                  >
-                </p>
-              </div>
-            </div>
+          <div class="flex flex-col items-center gap-2">
+            <img src="./img/puyo.png" alt="Puyo" class="w-16 h-16 rounded-full ring-2 ring-puyo/40" />
+            <span class="text-xs text-zinc-500">Puyo</span>
           </div>
-          <div class="carousel-item">
-            <img
-              class="d-block"
-              src="./img/bg_blurred.JPG"
-              width="100%"
-              height="400"
-              alt="Third slide"
-            />
-            <div class="container">
-              <div class="carousel-caption text-right">
-                <h1>The Community!</h1>
-                <p class="d-none d-sm-block">
-                  You are not sure if you really want the bots yet? See the bot
-                  in action!
-                </p>
-                <p>
-                  <a
-                    class="btn btn-lg btn-primary"
-                    href="https://discord.gg/aE2vkjv"
-                    target="_blank"
-                    role="button"
-                    >Join Attention Seekers</a
-                  >
-                </p>
-              </div>
-            </div>
+          <div class="flex flex-col items-center gap-2">
+            <img src="./img/kuro.png" alt="Kuro" class="w-16 h-16 rounded-full ring-2 ring-kuro/40 opacity-50" />
+            <span class="text-xs text-zinc-500">Kuro</span>
           </div>
         </div>
-        <a
-          class="carousel-control-prev"
-          href="#myCarousel"
-          role="button"
-          data-slide="prev"
-        >
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="sr-only">Previous</span>
-        </a>
-        <a
-          class="carousel-control-next"
-          href="#myCarousel"
-          role="button"
-          data-slide="next"
-        >
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="sr-only">Next</span>
-        </a>
-      </div>
-      <br />
+      </section>
 
-      <!--Marketing section-->
-      <div
-        id="featurette"
-        class="container-fluid marketing text-center bg-light"
-      >
-        <!-- Three columns of text below the carousel -->
-        <br />
-        <div class="row">
-          <div class="col-lg-4">
-            <img
-              class="rounded-circle"
-              width="140"
-              height="140"
-              src="./img/juzo.png"
-            />
-            <h2>Juzo</h2>
-            <p>
-              Juzo is a multi-functional Discord bot used mainly for sending
-              messages anonymously, suggestions, counting and automatic
-              reactions.
-            </p>
-            <p>
-              <a class="btn btn-secondary" href="#juzofeaturette" role="button"
-                >View details »</a
-              >
-            </p>
-          </div>
-          <!-- /.col-lg-4 -->
-          <div class="col-lg-4">
-            <img
-              class="rounded-circle"
-              width="140"
-              height="140"
-              src="./img/puyo.png"
-            />
-            <h2>Puyo</h2>
-            <p>
-              Puyo is a general-purpose bot used for moderation and logging.
-            </p>
-            <p>
-              <a class="btn btn-secondary" href="#puyofeaturette" role="button"
-                >View details »</a
-              >
-            </p>
-          </div>
-          <!-- /.col-lg-4 -->
-          <div class="col-lg-4">
-            <img
-              class="rounded-circle"
-              width="140"
-              height="140"
-              src="./img/kuro.png"
-            />
-            <h2>Kuro</h2>
-            <p>
-              Kuro is a Discord Utility Bot that monitors server statistics.
-            </p>
-            <p>
-              <a class="btn btn-secondary" href="#kurofeaturette" role="button"
-                >View details »</a
-              >
-            </p>
-          </div>
-          <!-- /.col-lg-4 -->
-        </div>
-        <!-- /.row -->
+      <!-- Bots -->
+      <section id="bots" class="py-8 px-6 max-w-5xl mx-auto space-y-6">
 
-        <!-- START THE FEATURETTES -->
-
-        <hr class="featurette-divider" />
-
-        <div id="juzofeaturette" class="row featurette bg-dark">
-          <div class="col-md-5 order-md-2">
-            <br />
-            <img
-              class="rounded-circle"
-              width="280"
-              height="280"
-              src="./img/juzo.png"
-            />
-          </div>
-          <div class="col-md-7 order-md-1">
-            <br />
-            <h2 class="featurette-heading" style="color: rgb(157, 201, 241)">
-              Juzo
-              <span class="text-secondary">Features</span>
-            </h2>
-            <div class="container lead text-white">
-              <ul>
-                <li>Send anonymous messages</li>
-                <li>Add suggestions in a voting channel</li>
-                <li>Add reactions automatically to messages</li>
+        <!-- Juzo -->
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900 overflow-hidden">
+          <div class="p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start">
+            <img src="./img/juzo.png" alt="Juzo" class="w-20 h-20 rounded-full ring-2 ring-juzo/30 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-3 mb-2">
+                <h2 class="text-2xl font-bold text-zinc-100">Juzo</h2>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-juzo/10 text-juzo border border-juzo/20">Entertainment</span>
+              </div>
+              <p class="text-zinc-400 text-sm mb-4 leading-relaxed">
+                Multi-functional bot focused on fun and community engagement. Send anonymous messages, manage a suggestion voting channel, add automatic reactions, and more.
+              </p>
+              <ul class="text-sm text-zinc-400 space-y-1 mb-5">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-juzo shrink-0"></span>Anonymous messaging via DM</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-juzo shrink-0"></span>Suggestion voting channel</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-juzo shrink-0"></span>Automatic reactions</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-juzo shrink-0"></span>Cat &amp; dog pics, YouTube search, and more</li>
               </ul>
-              <br />
-              <a
-                class="btn btn-primary"
-                href="https://discordapp.com/api/oauth2/authorize?client_id=538816846712012800&permissions=321600&scope=bot"
-                role="button"
-                target="_blank"
-              >
-                <i class="fab fa-discord"></i> Add to server
-              </a>
-              <button
-                class="btn btn-secondary"
-                type="button"
-                data-toggle="collapse"
-                data-target="#juzoCommands"
-                aria-expanded="false"
-                aria-controls="juzoCommands"
-              >
-                <i class="fas fa-exclamation-circle"></i> Commands »
-              </button>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://discordapp.com/api/oauth2/authorize?client_id=538816846712012800&permissions=321600&scope=bot"
+                   target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-2 px-4 py-2 rounded-lg bg-juzo/10 hover:bg-juzo/20 border border-juzo/30 text-juzo text-sm font-medium transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+                  Add to server
+                </a>
+                <button onclick="toggleCommands('juzo')"
+                        class="flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-700 hover:border-zinc-500 text-zinc-400 hover:text-zinc-200 text-sm font-medium transition-colors">
+                  Commands
+                  <svg id="juzo-chevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </div>
             </div>
           </div>
-
-          <div
-            id="juzoCommands"
-            class="container bg-dark collapse text-light order-sm-3"
-          >
-            <br />
-            <table class="table-responsive table-sm table-hover table-bordered table-dark table-striped">
-              <thead>
+          <div id="juzo-commands" class="hidden border-t border-zinc-800 overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-zinc-800/50">
                 <tr>
-                  <th scope="col">Command</th>
-                  <th scope="col">Description</th>
-                  <th scope="col">Example</th>
+                  <th class="text-left px-4 py-3 text-zinc-400 font-medium">Command</th>
+                  <th class="text-left px-4 py-3 text-zinc-400 font-medium">Description</th>
+                  <th class="text-left px-4 py-3 text-zinc-400 font-medium hidden sm:table-cell">Example</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td>botinfo</td>
-                  <td>Shows bot info</td>
-                  <td><code>j!botinfo</code></td>
-                </tr>
-                <tr>
-                  <td>cat</td>
-                  <td>Shows a random pic of a cat</td>
-                  <td><code>j!cat</code></td>
-                </tr>
-                <tr>
-                  <td>confesschannel</td>
-                  <td>
-                    Setups a channel for anonymous messages. Then get your
-                    server id and send the bot a direct message with the prefix
-                    <code>confess [server id] ex: </code> confess 25309857029789
-                    test<code> </code>
-                  </td>
-                  <td><code>j!confesschannel #channel</code></td>
-                </tr>
-                <tr>
-                  <td>dog</td>
-                  <td>Shows a random pic of a dog</td>
-                  <td><code>j!dog</code></td>
-                </tr>
-                <tr>
-                  <td>emojis</td>
-                  <td>Shows a list of all custom server emojis</td>
-                  <td><code>j!emojis</code></td>
-                </tr>
-                <tr>
-                  <td>help</td>
-                  <td>Shows all commands</td>
-                  <td><code>j!help</code></td>
-                </tr>
-                <tr>
-                  <td>ping</td>
-                  <td>Checks if Bot is online</td>
-                  <td><code>j!ping</code></td>
-                </tr>
-                <tr>
-                  <td>react [emoji]</td>
-                  <td>Sends a reaction</td>
-                  <td><code>j!react gifcolorheart</code></td>
-                </tr>
-                <tr>
-                  <td>reacttolast [emoji]</td>
-                  <td>Reacts to the last message with the given emoji</td>
-                  <td><code>j!reacttolast gifcolorheart</code></td>
-                </tr>
-                <tr>
-                  <td>reacttothis [emoji]</td>
-                  <td>Reacts to the message with the given emoji</td>
-                  <td><code>j!reacttothis gifcolorheart</code></td>
-                </tr>
-                <tr>
-                  <td>say [message]</td>
-                  <td>Lets the bot say something</td>
-                  <td><code>j!say hello</code></td>
-                </tr>
-                <tr>
-                  <td>serverinfo</td>
-                  <td>Shows server info</td>
-                  <td><code>j!serverinfo</code></td>
-                </tr>
-                <tr>
-                  <td>userinfo [@user]</td>
-                  <td>Shows user info</td>
-                  <td>
-                    <code>j!userinfo</code><br /><code>j!userinfo Peter</code>
-                  </td>
-                </tr>
-                <tr>
-                  <td>ytsearch [youtube-title]</td>
-                  <td>Searches for videos on YouTube</td>
-                  <td><code>j!ytsearch blackpink</code></td>
-                </tr>
+              <tbody class="divide-y divide-zinc-800">
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">botinfo</td><td class="px-4 py-3 text-zinc-400">Shows bot info</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!botinfo</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">cat</td><td class="px-4 py-3 text-zinc-400">Shows a random pic of a cat</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!cat</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">confesschannel</td><td class="px-4 py-3 text-zinc-400">Sets up an anonymous message channel. Send the bot a DM with <code class="text-xs">confess [server id] [message]</code></td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!confesschannel #channel</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">dog</td><td class="px-4 py-3 text-zinc-400">Shows a random pic of a dog</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!dog</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">emojis</td><td class="px-4 py-3 text-zinc-400">Shows all custom server emojis</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!emojis</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">help</td><td class="px-4 py-3 text-zinc-400">Shows all commands</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!help</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">ping</td><td class="px-4 py-3 text-zinc-400">Checks if bot is online</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!ping</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">react [emoji]</td><td class="px-4 py-3 text-zinc-400">Sends a reaction</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!react 😂</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">reacttolast [emoji]</td><td class="px-4 py-3 text-zinc-400">Reacts to the last message</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!reacttolast 👍</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">say [message]</td><td class="px-4 py-3 text-zinc-400">Makes the bot say something</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!say hello</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">serverinfo</td><td class="px-4 py-3 text-zinc-400">Shows server info</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!serverinfo</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">userinfo [@user]</td><td class="px-4 py-3 text-zinc-400">Shows user info</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!userinfo @Peter</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">ytsearch [title]</td><td class="px-4 py-3 text-zinc-400">Searches YouTube</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-juzo text-xs">j!ytsearch lofi</code></td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div id="puyofeaturette" class="row featurette bg-light">
-          <div class="col-md-5 order-md-1">
-            <br />
-            <img
-              class="rounded-circle"
-              width="280"
-              height="280"
-              src="./img/puyo.png"
-            />
-            <br />
-          </div>
-          <div class="col-md-7 order-md-2">
-            <br />
-            <h2 class="featurette-heading" style="color: darksalmon">
-              Puyo
-              <span class="text-secondary">Features</span>
-            </h2>
-            <div class="container lead">
-              <ul>
-                <li>Warn, kick or ban members</li>
-                <li>Tempmute members</li>
-                <li>Link a mod-log</li>
+        <!-- Puyo -->
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900 overflow-hidden">
+          <div class="p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start">
+            <img src="./img/puyo.png" alt="Puyo" class="w-20 h-20 rounded-full ring-2 ring-puyo/30 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-3 mb-2">
+                <h2 class="text-2xl font-bold text-zinc-100">Puyo</h2>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-puyo/10 text-puyo border border-puyo/20">Moderation</span>
+              </div>
+              <p class="text-zinc-400 text-sm mb-4 leading-relaxed">
+                General-purpose moderation and logging bot. Keep your server clean with warning, mute, kick, and ban commands — all logged to a dedicated channel.
+              </p>
+              <ul class="text-sm text-zinc-400 space-y-1 mb-5">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-puyo shrink-0"></span>Warn, tempmute, kick, and ban members</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-puyo shrink-0"></span>Log mod actions, edits, deletions, and name changes</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-puyo shrink-0"></span>Configurable mod role and prefix</li>
               </ul>
-              <br />
-              <a
-                class="btn btn-primary"
-                href="https://discordapp.com/api/oauth2/authorize?client_id=544269915960639508&permissions=268724230&redirect_uri=https%3A%2F%2Fdiscordapp.com%2Fapi%2Foauth2%2Fauthorize%3Fclient_id%3D544269915960639508%26permissions%3D268722182%26redirect_uri%3Dhttps%253A%252F%252Fdiscordapp.com%252Fapi%252Foauth2%252Fauthorize%253Fclie&scope=bot"
-                target="_blank"
-                role="button"
-              >
-                <i class="fab fa-discord"></i> Add to server
-              </a>
-              <button
-                class="btn btn-secondary"
-                type="button"
-                data-toggle="collapse"
-                data-target="#puyoCommands"
-                aria-expanded="false"
-                aria-controls="puyoCommands"
-              >
-                <i class="fas fa-exclamation-circle"></i> Commands »
-              </button>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://discordapp.com/api/oauth2/authorize?client_id=544269915960639508&permissions=268724230&scope=bot"
+                   target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-2 px-4 py-2 rounded-lg bg-puyo/10 hover:bg-puyo/20 border border-puyo/30 text-puyo text-sm font-medium transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+                  Add to server
+                </a>
+                <button onclick="toggleCommands('puyo')"
+                        class="flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-700 hover:border-zinc-500 text-zinc-400 hover:text-zinc-200 text-sm font-medium transition-colors">
+                  Commands
+                  <svg id="puyo-chevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </div>
             </div>
           </div>
-          <div
-            id="puyoCommands"
-            class="container collapse text-light order-md-3"
-          >
-            <br />
-            <table class="table table-sm table-hover table-bordered table-light table-striped">
-              <thead>
+          <div id="puyo-commands" class="hidden border-t border-zinc-800 overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-zinc-800/50">
                 <tr>
-                  <th scope="col">Command</th>
-                  <th scope="col">Description</th>
-                  <th scope="col">Example</th>
+                  <th class="text-left px-4 py-3 text-zinc-400 font-medium">Command</th>
+                  <th class="text-left px-4 py-3 text-zinc-400 font-medium">Description</th>
+                  <th class="text-left px-4 py-3 text-zinc-400 font-medium hidden sm:table-cell">Example</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td>botinfo</td>
-                  <td>Shows bot info</td>
-                  <td><code>p!botinfo</code></td>
-                </tr>
-                <tr>
-                  <td>help</td>
-                  <td>Shows all commands</td>
-                  <td><code>p!help</code></td>
-                </tr>
-                <tr>
-                  <td>ping</td>
-                  <td>Checks if Bot is online</td>
-                  <td><code>p!ping</code></td>
-                </tr>
-                <tr>
-                  <td>react [emoji]</td>
-                  <td>Sends a reaction</td>
-                  <td><code>p!react gifcolorheart</code></td>
-                </tr>
-                <tr>
-                  <td>reacttolast [emoji]</td>
-                  <td>Reacts to the last message with the given emoji</td>
-                  <td><code>p!reacttolast gifcolorheart</code></td>
-                </tr>
-                <tr>
-                  <td>say [message]</td>
-                  <td>Lets the bot say something</td>
-                  <td><code>p!say hello</code></td>
-                </tr>
-                <tr>
-                  <td>serverinfo</td>
-                  <td>Shows server info</td>
-                  <td><code>p!serverinfo</code></td>
-                </tr>
-                <tr>
-                  <td>userinfo [@user]</td>
-                  <td>Shows user info</td>
-                  <td>
-                    <code>p!userinfo</code><br /><code>j!userinfo Peter</code>
-                  </td>
-                </tr>
-                <tr>
-                  <td>tempmute [@user] [1s/m/h/d] [reason]</td>
-                  <td>(mod) tempmute a member from the server</td>
-                  <td>
-                    <code>p!tempmute @Peter#1234 10m </code><br />
-                    <code>p!tempmute @Peter#1234 10m spam</code>
-                  </td>
-                </tr>
-                <tr>
-                  <td>kick [@user] [reason]</td>
-                  <td>(mod) Kicks a member from the server</td>
-                  <td>
-                    <code>p!kick @Peter#1234</code><br /><code
-                      >p!kick @Peter#1234 spam</code
-                    >
-                  </td>
-                </tr>
-                <tr>
-                  <td>ban [@user] [reason]</td>
-                  <td>(mod) Bans a member from the server</td>
-                  <td>
-                    <code>p!ban @Peter#1234</code><br />
-                    <code>p!ban @Peter#1234 spam</code>
-                  </td>
-                </tr>
-                <tr>
-                  <td>linklog [logType] [#channel]</td>
-                  <td>
-                        <ul>
-                            (admin) Links a channel for logging<br />
-                            <li>modlog: logs used mod commands</li>
-                            <li>username: logs username changes</li>
-                            <li>nickname: logs nickname changes</li>
-                            <li>deleted: logs deleted messages</li>
-                            <li>edited: logs edited messages</li>
-                          </ul>
-                  </td>
-                  <td>
-                    <code>p!link modlog #modlog</code><br />
-                    <code>p!link deleted #deletedMessages</code>
-                  </td>
-                </tr>
-                <tr>
-                  <td>linkrole [roleType] [@role] </td>
-                  <td>(admin) Links a role<br>
-                  Role types: modrole</td>
-                  <td><code>p!linkrole modrole @mod</code></td>
-                </tr>
-                <tr>
-                    <td>unlink [logType/roleType]</td>
-                    <td>
-                      (admin) Unlinks a channel or role<br />
-                      Log Types: modlog, username, nickname, deleted, edited
-                      Role Types: modrole
-                    </td>
-                    <td>
-                      <code>p!unlink modlog</code><br />
-                      <code>p!unlink modrole</code>
-                    </td>
-                  </tr>
-                <tr>
-                  <td>prefix [prefix]</td>
-                  <td>(admin) Changes the bot prefix</td>
-                  <td><code>p!prefix pu!</code></td>
-                </tr>
-                <tr>
-                  <td>settings</td>
-                  <td>(admin) Shows server settings</td>
-                  <td><code>p!settings</code></td>
-                </tr>
+              <tbody class="divide-y divide-zinc-800">
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">botinfo</td><td class="px-4 py-3 text-zinc-400">Shows bot info</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!botinfo</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">help</td><td class="px-4 py-3 text-zinc-400">Shows all commands</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!help</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">ping</td><td class="px-4 py-3 text-zinc-400">Checks if bot is online</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!ping</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">serverinfo</td><td class="px-4 py-3 text-zinc-400">Shows server info</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!serverinfo</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">userinfo [@user]</td><td class="px-4 py-3 text-zinc-400">Shows user info</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!userinfo @Peter</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">tempmute [@user] [time] [reason]</td><td class="px-4 py-3 text-zinc-400">(mod) Temporarily mutes a member</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!tempmute @Peter 10m spam</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">kick [@user] [reason]</td><td class="px-4 py-3 text-zinc-400">(mod) Kicks a member</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!kick @Peter spam</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">ban [@user] [reason]</td><td class="px-4 py-3 text-zinc-400">(mod) Bans a member</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!ban @Peter spam</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">linklog [type] [#channel]</td><td class="px-4 py-3 text-zinc-400">(admin) Links a log channel. Types: modlog, username, nickname, deleted, edited</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!linklog modlog #logs</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">linkrole [type] [@role]</td><td class="px-4 py-3 text-zinc-400">(admin) Links a role. Types: modrole</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!linkrole modrole @Mod</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">unlink [type]</td><td class="px-4 py-3 text-zinc-400">(admin) Unlinks a log channel or role</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!unlink modlog</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">prefix [prefix]</td><td class="px-4 py-3 text-zinc-400">(admin) Changes the bot prefix</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!prefix pu!</code></td></tr>
+                <tr class="hover:bg-zinc-800/30"><td class="px-4 py-3 text-zinc-300 font-mono text-xs">settings</td><td class="px-4 py-3 text-zinc-400">(admin) Shows server settings</td><td class="px-4 py-3 hidden sm:table-cell"><code class="text-puyo text-xs">p!settings</code></td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div id="kurofeaturette" class="row featurette bg-dark ">
-          <div class="col-md-5 order-md-2">
-            <br />
-            <img
-              class="rounded-circle"
-              width="280"
-              height="280"
-              src="./img/kuro.png"
-            />
-          </div>
-          <div class="col-md-7 order-md-1">
-            <br />
-            <h2 class="featurette-heading text-warning">
-              Kuro <span class="text-muted">Features</span>
-            </h2>
-            <div class="container lead text-white">
-              <ul>
-                <li>Counts global messages</li>
-                <li>Counts server messages</li>
-                <li>Weekly Leaderboard</li>
-                <li>(Coming Soon!)</li>
+        <!-- Kuro -->
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900 overflow-hidden opacity-60">
+          <div class="p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start">
+            <img src="./img/kuro.png" alt="Kuro" class="w-20 h-20 rounded-full ring-2 ring-kuro/20 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-3 mb-2">
+                <h2 class="text-2xl font-bold text-zinc-100">Kuro</h2>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-kuro/10 text-kuro border border-kuro/20">Statistics</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-500 border border-zinc-700">Coming soon</span>
+              </div>
+              <p class="text-zinc-400 text-sm mb-4 leading-relaxed">
+                Activity tracking bot that monitors message counts across your server and generates weekly leaderboards.
+              </p>
+              <ul class="text-sm text-zinc-400 space-y-1">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-kuro shrink-0"></span>Global and server message counts</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-kuro shrink-0"></span>Weekly leaderboards</li>
               </ul>
-              <br />
-              <a class="btn btn-secondary" href="#kurofeaturette" role="button">
-                <del><i class="fab fa-discord"></i> Add to server</del>
-              </a>
-
-              <button
-                class="btn btn-secondary"
-                type="button"
-                data-toggle="collapse"
-                data-target="#kuroCommands"
-                aria-expanded="false"
-                aria-controls="kuroCommands"
-              >
-                <i class="fas fa-exclamation-circle"></i> <del>Commands »</del>
-              </button>
             </div>
           </div>
         </div>
-        <div id="about" class="container text-center bg-white">
-          <br />
-          <h2 class="featurette-heading">
-            About <span class="text-muted"> Me</span>
-          </h2>
-          <p class="lead">
-            Hi, I am Wyatt, a nerd, bot developer, server owner, anime fan and
-            hobby philantropist. I am the owner of a Discord server called
-            "Attention Seekers". I've started making bots just for fun and
-            because there were so many bots from which features I only needed
-            one of many. So instead of having a lot of bots, I wanted to
-            implement the features of other bots and those that they were
-            lacking into my own bots. After that I kept adding new features and
-            I guess I'm addicted now. ; )
-          </p>
-          <br />
+
+      </section>
+
+      <!-- Community -->
+      <section class="py-16 px-6 max-w-5xl mx-auto">
+        <div class="rounded-xl border border-indigo-900/50 bg-indigo-950/30 p-8 text-center">
+          <h2 class="text-xl font-semibold text-zinc-100 mb-2">See the bots in action</h2>
+          <p class="text-zinc-400 text-sm mb-6">Join the Attention Seekers community server.</p>
+          <a href="https://discord.gg/aE2vkjv" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            Join Attention Seekers
+          </a>
         </div>
-        <!-- /END THE FEATURETTES -->
-      </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="py-16 px-6 max-w-5xl mx-auto border-t border-zinc-800">
+        <h2 class="text-2xl font-bold text-zinc-100 mb-4">About</h2>
+        <p class="text-zinc-400 leading-relaxed max-w-2xl">
+          Hi, I'm Wyatt — a software engineer, server owner, and bot developer. I started making bots because I was tired of adding a dozen different bots to get the features I actually needed. So I built my own. One thing led to another, and here we are.
+        </p>
+        <a href="https://zhias.com" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 mt-5 text-sm text-violet-400 hover:text-violet-300 transition-colors">
+          zhias.com
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </section>
+
     </main>
-    <footer>
-      <p class="float-right ">
-        <a class="btn btn-secondary" role="button" href="#"
-          >Back to top <i class="fas fa-angle-double-up"></i
-        ></a>
-      </p>
+
+    <footer class="border-t border-zinc-800 py-6 px-6 text-xs text-zinc-600 text-center">
+      © 2026 Wyatt Path
     </footer>
+
+    <script>
+      function toggleCommands(bot) {
+        const panel = document.getElementById(bot + '-commands');
+        const chevron = document.getElementById(bot + '-chevron');
+        const isHidden = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !isHidden);
+        chevron.style.transform = isHidden ? 'rotate(180deg)' : '';
+      }
+    </script>
   </body>
 </html>
