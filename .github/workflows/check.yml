@@ -1,0 +1,39 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: HTML validation (html5validator / vnu, errors only)
+        uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+        with:
+          root: ./
+          files: index.html
+          errors_only: true
+
+      - name: Local link check (lychee, offline, fails on dead local img paths)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress index.html
+          fail: true
+
+      - name: Remote link check (lychee, accepts Discord 403/429 rate limits)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --accept 200,201,202,203,204,206,301,302,303,307,308,403,429
+            --max-retries 3
+            --exclude-path .git
+            index.html
+          fail: true
