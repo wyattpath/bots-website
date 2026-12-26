@@ -11,7 +11,6 @@ There is no build step and no `package.json`.
 - `index.html` is the page itself.
 - `img/` holds the images used by the page.
 - `_config.yml` sets the Jekyll theme (`theme: jekyll-theme-architect`). The page does not use that theme, because `index.html` is a standalone page.
-- `tests/` holds the README check.
 - `LICENSE` is the license for this repository.
 
 ## Deployment
